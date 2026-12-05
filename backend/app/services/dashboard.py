@@ -6,12 +6,14 @@ from sqlalchemy.orm import Session, joinedload
 from app.models import (
     JobApplication, JobMatch, LearningRoadmap, MockInterview, Resume, User, UserSkill,
 )
-from app.services import analytics, applications as app_svc, resumes as resumes_svc, roadmaps as rm_svc
+from app.services import analytics, applications as app_svc, matching, resumes as resumes_svc, roadmaps as rm_svc
 
 
 def build(db: Session, user: User) -> dict:
     uid = user.id
     resume = resumes_svc.latest_resume(db, uid)
+    if resume:  # keep dashboard matches fresh with the user's current skills
+        matching.run_match(db, uid, resume.id, limit=25)
     n_skills = db.scalar(select(func.count()).select_from(UserSkill).where(UserSkill.user_id == uid)) or 0
     matches = db.scalars(select(JobMatch).options(joinedload(JobMatch.job)).where(JobMatch.user_id == uid, JobMatch.resume_id == (resume.id if resume else -1)).order_by(JobMatch.score.desc()).limit(25)).all()
 
