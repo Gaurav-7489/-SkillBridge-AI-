@@ -1,0 +1,33 @@
+# Core web stack
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pydantic>=2.6
+pydantic-settings>=2.2
+email-validator>=2.1
+slowapi>=0.1.9
+httpx>=0.27
+
+# Database
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.1
+
+# Security
+argon2-cffi>=23.1
+python-jose[cryptography]>=3.3
+
+# Documents
+pymupdf>=1.24
+python-docx>=1.1
+reportlab>=4.0
+
+# AI / ML
+numpy>=1.26
+scikit-learn>=1.4
+spacy>=3.7
+# Optional (heavy, ~1 GB with torch). The app falls back to an LSA semantic model if absent.
+# sentence-transformers>=2.7
+
+# Tests
+pytest>=8.0

@@ -1,0 +1,2 @@
+# Optional semantic model. Install with: pip install -r requirements-ml.txt
+sentence-transformers>=2.7
