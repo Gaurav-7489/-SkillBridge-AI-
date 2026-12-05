@@ -1,0 +1,35 @@
+# docker compose up --build   →  frontend http://localhost:5173 · API http://localhost:8000/docs
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: skillbridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillbridge}
+      POSTGRES_DB: skillbridge
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillbridge"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql+psycopg://skillbridge:${POSTGRES_PASSWORD:-skillbridge}@db:5432/skillbridge
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env (python -c "import secrets;print(secrets.token_urlsafe(64))")}
+      CORS_ORIGINS: http://localhost:5173
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@skillbridge.ai}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin@12345}
+      SEMANTIC_BACKEND: ${SEMANTIC_BACKEND:-auto}
+    volumes: [uploads:/app/uploads]
+    ports: ["8000:8000"]
+  frontend:
+    build:
+      context: ./frontend
+      args: { VITE_API_URL: http://localhost:8000 }
+    depends_on: [backend]
+    ports: ["5173:80"]
+volumes:
+  pgdata:
+  uploads:

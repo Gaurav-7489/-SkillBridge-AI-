@@ -1,0 +1,23 @@
+# Render blueprint: managed PostgreSQL + Dockerised FastAPI backend. Deploy the frontend on Vercel (frontend/vercel.json).
+databases:
+  - name: skillbridge-db
+    plan: free
+    databaseName: skillbridge
+services:
+  - type: web
+    name: skillbridge-api
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: skillbridge-db, property: connectionString }   # change scheme to postgresql+psycopg:// if needed
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false          # set to your Vercel URL, e.g. https://skillbridge.vercel.app
+      - key: SEED_ADMIN_PASSWORD
+        sync: false          # choose a strong password; do not keep the demo one
+      - key: SEMANTIC_BACKEND
+        value: lsa

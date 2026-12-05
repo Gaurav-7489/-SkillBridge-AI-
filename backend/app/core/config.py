@@ -15,6 +15,15 @@ class Settings(BaseSettings):
     environment: str = "development"  # development | production | test
     database_url: str = "postgresql+psycopg://skillbridge:skillbridge@localhost:5432/skillbridge"
 
+    @field_validator("database_url")
+    @classmethod
+    def _normalise_db_url(cls, v: str) -> str:
+        # Hosts such as Render/Heroku hand out postgres:// or postgresql:// URLs; we use the psycopg3 driver.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
+
     # --- security ---
     secret_key: str = "change-me-in-production-please-use-a-long-random-string"
     jwt_algorithm: str = "HS256"
