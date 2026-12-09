@@ -233,10 +233,10 @@ export function ScoreRing({ value = 0, size = 112, label, tone }) {
 
 export const Logo = ({ light }) => (
   <span className="inline-flex items-center gap-2 font-bold tracking-tight">
-    <span className="grid h-8 w-8 place-items-center rounded-lg bg-navy-900">
+    <span className={cx('grid h-8 w-8 place-items-center rounded-lg', light ? 'bg-white/10 ring-1 ring-white/25 backdrop-blur' : 'bg-navy-900')}>
       <svg viewBox="0 0 32 32" className="h-5 w-5"><path d="M6 21c4 0 5-10 10-10s6 10 10 10" fill="none" stroke="#60a5fa" strokeWidth="3" strokeLinecap="round" /><circle cx="16" cy="11" r="2.4" fill="#fff" /></svg>
     </span>
-    <span className={light ? 'text-white' : 'text-navy-900'}>SkillBridge<span className="text-brand-500"> AI</span></span>
+    <span className={light ? 'text-white' : 'text-navy-900'}>SkillBridge<span className={light ? 'text-brand-300' : 'text-brand-500'}> AI</span></span>
   </span>
 )
 

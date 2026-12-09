@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { CheckCircle2, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
@@ -9,18 +10,31 @@ import { Button, Input, Logo } from '../components/ui'
 export function AuthShell({ title, subtitle, children, footer }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-navy-900 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="hero-grid absolute inset-0 opacity-20" />
-        <Link to="/" className="relative"><Logo light /></Link>
-        <div className="relative max-w-md">
-          <h2 className="text-3xl font-bold leading-tight">Turn your resume into a career plan.</h2>
-          <ul className="mt-8 space-y-4 text-slate-300">
-            {['Skills extracted from your own resume — nothing invented', 'Explainable job-match scores with the reasons shown', 'Personalised roadmaps from a curated resource catalogue', 'Mock interviews scored on a transparent rubric'].map((t) => (
-              <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" />{t}</li>
+      <div className="relative hidden overflow-hidden bg-navy-950 text-white lg:flex lg:flex-col lg:justify-between">
+        <motion.img
+          src="/images/landing/step-target.jpg"
+          alt=""
+          initial={{ scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 h-full w-full object-cover opacity-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/30" />
+        <div className="relative p-12"><Link to="/" className="inline-block"><Logo light /></Link></div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="relative max-w-md p-12"
+        >
+          <h2 className="text-4xl font-bold leading-[1.08] tracking-tight">Turn your resume into a <span className="text-gradient">career plan.</span></h2>
+          <ul className="mt-8 space-y-3">
+            {['Skills from your own resume, nothing invented', 'Match scores with the reasons shown', 'Roadmaps from a curated resource catalogue'].map((t) => (
+              <li key={t} className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/90 backdrop-blur"><CheckCircle2 className="h-5 w-5 shrink-0 text-brand-300" />{t}</li>
             ))}
           </ul>
-        </div>
-        <p className="relative text-xs text-slate-400">Practice scores are guidance, not hiring predictions.</p>
+        </motion.div>
+        <p className="relative p-12 pt-0 text-xs text-white/50">Practice scores are guidance, not hiring predictions.</p>
       </div>
       <div className="flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md animate-[fade-up_.4s_ease-out_both]">
