@@ -52,6 +52,12 @@ React 18 · Vite 6 · Tailwind 4 · React Router 6 · Axios · Recharts · Lucid
 ## Quick start (local, no Docker)
 Prerequisites: Python 3.12, Node 20, PostgreSQL 14+.
 
+On Windows, run `start.bat`. On macOS/Linux, run `chmod +x start.sh && ./start.sh`.
+The launchers create the Python virtual environment and local `.env` files if missing,
+install/check dependencies, apply database migrations, seed demo data, and start the API
+and frontend. Start PostgreSQL first and create the database configured by `DATABASE_URL`
+(the default is the `skillbridge` database); edit `.env` if your local database credentials differ.
+
 ```bash
 # 1. database
 createdb skillbridge   # or: psql -c "CREATE USER skillbridge PASSWORD 'skillbridge' CREATEDB" && createdb -O skillbridge skillbridge
